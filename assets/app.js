@@ -171,6 +171,7 @@
       if (id) return { name: 'detail', id: id };
     }
     if (h === 'about') return { name: 'about' };
+    if (h === 'material') return { name: 'material' };
     if (h === 'guide') return { name: 'guide' };
     if (h === 'contents') return { name: 'contents' };
     if (h === 'me') return { name: 'me' };
@@ -205,6 +206,10 @@
     } else if (r.name === 'contents') {
       state.route = 'contents';
       renderContents();
+      scrollTop(false);
+    } else if (r.name === 'material') {
+      state.route = 'material';
+      renderMaterial();
       scrollTop(false);
     } else if (r.name === 'me') {
       state.route = 'me';
@@ -259,6 +264,7 @@
             '<div class="hero-actions">' +
               '<button class="icon-btn gold" id="contentsBtn" aria-label="محتويات التطبيق" title="محتويات التطبيق">' + ICONS.text + '</button>' +
               '<button class="icon-btn gold" id="aboutBtn" aria-label="عن التطبيق" title="عن التطبيق">' + ICONS.info + '</button>' +
+              '<button class="icon-btn gold" id="materialBtn" aria-label="مواد 2027" title="مواد 2027">' + ICONS.book + '</button>' +
             '</div>' +
           '</div>' +
           '<div class="hero-rule"></div>' +
@@ -444,6 +450,11 @@
     if (ab) ab.addEventListener('click', function () {
       state.homeScroll = window.scrollY || 0;
       navigate('#/about');
+    });
+    var mb = document.getElementById('materialBtn');
+    if (mb) mb.addEventListener('click', function () {
+      state.homeScroll = window.scrollY || 0;
+      navigate('#/material');
     });
   }
 
@@ -1054,6 +1065,43 @@
   }
 
   /* ================= ABOUT ================= */
+function renderMaterial() {
+    document.title = 'مواد 2027 — القطع الخارجية';
+    var M = window.MATERIAL2027 || { units: [], grammar: [] };
+    var unitsHTML = (M.units || []).map(function (u) {
+      var les = (u.lessons || []).map(function (l) {
+        return '<li><span dir="ltr">' + esc(l.t) + '</span> — ' + esc(l.ar || '') + ' (ص ' + esc(l.p) + ')</li>';
+      }).join('');
+      var gr = (u.gr || []).join('، ');
+      return '<section class="about-card"><h3>' + esc('الوحدة ' + u.n + ' — ' + (u.t || '') + ' · ' + (u.ar || '')) + '</h3>' +
+        (gr ? '<p><b>القواعد:</b> ' + esc(gr) + '</p>' : '') + '<ul>' + les + '</ul></section>';
+    }).join('');
+    var gramHTML = (M.grammar || []).map(function (g) {
+      var tops = (g.topics || []).map(function (t) {
+        return '<li>' + esc(t.ar || t.en || '') + (t.en ? ' — <span dir="ltr">' + esc(t.en) + '</span>' : '') + (t.src ? ' <small>' + esc(t.src) + '</small>' : '') + '</li>';
+      }).join('');
+      return '<section class="about-card"><h3>' + esc('القواعد — الوحدة ' + g.unit) + '</h3><ul>' + tops + '</ul></section>';
+    }).join('');
+    app.innerHTML = '' +
+      '<header class="about-hero">' +
+        '<div class="top-nav"><button class="icon-btn" id="matBack" aria-label="رجوع">' + ICONS.back + '</button></div>' +
+        '<h1>مواد 2027</h1>' +
+        '<p>فهرس مرجعي — الوحدات 1–8 والقواعد والأدب</p>' +
+        '<div class="latin">SIXTH PREP 2027 · REFERENCE</div>' +
+      '</header>' +
+      '<main class="about-main">' +
+        '<section class="about-card"><h3>' + ICONS.info + ' عن هذا القسم</h3>' +
+        '<p>' + esc(M.note || 'فهرس مرجعي من ملفات 2027 المرفوعة فقط.') + '</p>' +
+        '<p>القطع الوزارية والأصوات في هذا التطبيق كما هي دون تغيير. للشروح التفصيلية والتمارين والإنشاء استخدم تطبيق الوحدات.</p>' +
+        '</section>' +
+        unitsHTML + gramHTML +
+        '<div class="about-signature"><strong>الأستاذ علي معز الشلاه</strong><span>إعداد وتنسيق المحتوى</span><div class="latin">ALI MOEZ AL-SHALLAH</div></div>' +
+      '</main>';
+    var back = document.getElementById('matBack');
+    if (back) back.addEventListener('click', function () { navigate('#/'); });
+    hideBoot();
+  }
+
   function renderAbout() {
     document.title = 'عن التطبيق — القطع الخارجية';
     app.innerHTML = '' +
