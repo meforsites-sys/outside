@@ -1,0 +1,19 @@
+# --- APK build ignore (keys must never be committed) ---
+*.jks
+*.keystore
+*.keystore-pass
+*.bak
+*.bak2
+.gradle/
+local.properties
+.idea/
+*.iml
+/build/
+/app/build/
+android/
+node_modules/
+www/
+capacitor.config.json
+*.apk
+!apk/*.apk
+
