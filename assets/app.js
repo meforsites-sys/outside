@@ -1,5 +1,5 @@
 /* =========================================================
-   القطع الخارجية — السادس الإعدادي
+   القطعة الخارجية — السادس الإعدادي
    Offline app logic: index, timed solution/translation,
    British-male narration with word highlighting.
    ========================================================= */
@@ -257,7 +257,7 @@
               '<img class="brand-logo" src="icon512.png" alt="شعار الأستاذ علي معز الشلاه">' +
               '<div>' +
                 '<p class="eyebrow">Ministry Passages · 2014 — 2026</p>' +
-                '<h1>القطع <span>الخارجية</span></h1>' +
+                '<h1>القطعة <span>الخارجية</span></h1>' +
                 '<p class="brand-sub">السادس الإعدادي · اللغة الإنكليزية</p>' +
               '</div>' +
             '</div>' +
@@ -388,7 +388,7 @@
       '<footer class="home-footer">' +
         '<img class="footer-logo" src="icon512.png" alt="">' +
         '<div>إعداد وتنسيق: <strong>الأستاذ علي معز الشلاه</strong></div>' +
-        '<div>القطع الخارجية الوزارية · 2014 — 2026 · 78 قطعة و82 دورة امتحانية</div>' +
+        '<div>القطعة الخارجية الوزارية · 2014 — 2026 · 78 قطعة و82 دورة امتحانية</div>' +
         '<a class="guide-entry" href="#/guide">📘 دليل حل القطعة الخارجية الوزارية</a>' +
         '<a class="guide-entry" href="#/contents">📋 محتويات التطبيق</a>' +
         '<a class="guide-entry" href="#/me">👤 عني · الأستاذ علي معز الشلاح</a>' +
@@ -459,7 +459,7 @@
   }
 
   function renderHome() {
-    document.title = 'القطع الخارجية — السادس الإعدادي';
+    document.title = 'القطعة الخارجية — السادس الإعدادي';
     app.innerHTML = heroHTML() +
       '<main class="home-main">' + toolbarHTML() +
         '<div id="listArea"></div>' + footerHTML() +
@@ -743,7 +743,7 @@
   }
 
   function renderDetail(p) {
-    document.title = p.titleAr + ' — القطع الخارجية';
+    document.title = p.titleAr + ' — القطعة الخارجية';
     app.innerHTML = detailHTML(p);
     markSeen(p.id);
     lsSet(LAST_KEY, String(p.id));
@@ -967,7 +967,7 @@
 
   /* ================= STUDY GUIDE ================= */
   function renderGuide() {
-    document.title = 'دليل حل القطعة الخارجية — القطع الخارجية';
+    document.title = 'دليل حل القطعة الخارجية — القطعة الخارجية';
     var refs = DATA.map(function (p) {
       return '<a class="guide-ref" href="#/p/' + p.id + '"><b>' + esc(p.n) + '</b><span><strong>' + esc(p.titleAr) + '</strong><small>' + esc(p.titleEn) + ' · ' + esc(p.year) + '</small></span><i>فتح القطعة ←</i></a>';
     }).join('');
@@ -990,7 +990,7 @@
 
   /* ================= CONTENTS ================= */
   function renderContents() {
-    document.title = 'محتويات التطبيق — القطع الخارجية';
+    document.title = 'محتويات التطبيق — القطعة الخارجية';
     var levels = [
       { n: (META.easy || 26), label: 'قطعة سهلة', en: 'EASY' },
       { n: (META.medium || 25), label: 'قطعة متوسطة', en: 'MEDIUM' },
@@ -1029,19 +1029,19 @@
 
   /* ================= ABOUT ME ================= */
   function renderMe() {
-    document.title = 'عني — القطع الخارجية';
+    document.title = 'عني — القطعة الخارجية';
     app.innerHTML = '' +
       '<header class="me-hero">' +
         '<div class="top-nav"><a class="icon-btn" href="#/" aria-label="رجوع">' + ICONS.back + '</a><span>ABOUT ME</span></div>' +
         '<img class="me-logo" src="icon512.png" alt="شعار الأستاذ علي معز الشلاح">' +
         '<div class="me-kicker">ABOUT ME · من أنا</div>' +
         '<h1>' + esc(META.author || 'الأستاذ علي معز الشلاح') + '</h1>' +
-        '<p>مُعِدُّ سلسلة القطع الخارجية · قسم اللغة الإنجليزية · السادس الإعدادي</p>' +
+        '<p>مُعِدُّ سلسلة القطعة الخارجية · قسم اللغة الإنجليزية · السادس الإعدادي</p>' +
         '<div class="latin">ALI MOEZ AL-SHALLAH · ENGLISH DEPARTMENT</div>' +
       '</header>' +
       '<main class="me-main">' +
         '<section class="me-card"><h3>' + ICONS.edit + ' ماذا أُعدّ</h3>' +
-          '<p>إعداد وتنسيق القطع الخارجية الوزارية للغة الإنجليزية للسادس الإعدادي، مع ترجمة كل قطعة وحل أسئلتها، وجمعها في تطبيق واحد يعمل دون إنترنت.</p>' +
+          '<p>إعداد وتنسيق القطعة الخارجية الوزارية للغة الإنجليزية للسادس الإعدادي، مع ترجمة كل قطعة وحل أسئلتها، وجمعها في تطبيق واحد يعمل دون إنترنت.</p>' +
         '</section>' +
         '<section class="me-card"><h3>' + ICONS.book + ' سلسلة الاستعداد للامتحان الوزاري</h3>' +
           '<div class="me-stats">' +
@@ -1055,7 +1055,7 @@
           '<p>تسجيل صوتي لكل قطعة بصوت ' + esc(META.audioVoice || 'ريان · إنجليزي بريطاني') + '، مع تحكم كامل بالسرعة والانتقال بين الكلمات، ليساعد الطالب على تحسين نطقه وفهمه للنص.</p>' +
         '</section>' +
         '<section class="me-card"><h3>' + ICONS.info + ' عن الإصدار</h3>' +
-          '<p>' + esc(META.title || 'القطع الخارجية') + ' · الإصدار ' + (META.version || '1.0') + ' · ' + esc(META.subtitle || '') + '</p>' +
+          '<p>' + esc(META.title || 'القطعة الخارجية') + ' · الإصدار ' + (META.version || '1.0') + ' · ' + esc(META.subtitle || '') + '</p>' +
           '<a class="contents-cta" href="#/contents">' + ICONS.text + ' محتويات التطبيق</a>' +
         '</section>' +
         '<div class="about-signature"><strong>' + esc(META.author || 'الأستاذ علي معز الشلاح') + '</strong><span>إعداد وتنسيق المحتوى</span><div class="latin">ALI MOEZ AL-SHALLAH</div></div>' +
@@ -1066,7 +1066,7 @@
 
   /* ================= ABOUT ================= */
 function renderMaterial() {
-    document.title = 'مواد 2027 — القطع الخارجية';
+    document.title = 'مواد 2027 — القطعة الخارجية';
     var M = window.MATERIAL2027 || { units: [], grammar: [] };
     var unitsHTML = (M.units || []).map(function (u) {
       var les = (u.lessons || []).map(function (l) {
@@ -1103,12 +1103,12 @@ function renderMaterial() {
   }
 
   function renderAbout() {
-    document.title = 'عن التطبيق — القطع الخارجية';
+    document.title = 'عن التطبيق — القطعة الخارجية';
     app.innerHTML = '' +
       '<header class="about-hero">' +
         '<div class="top-nav"><button class="icon-btn" id="aboutBack" aria-label="رجوع">' + ICONS.back + '</button></div>' +
         '<img class="about-logo" src="icon512.png" alt="شعار الأستاذ علي معز الشلاه">' +
-        '<h1>القطع الخارجية</h1>' +
+        '<h1>القطعة الخارجية</h1>' +
         '<p>السادس الإعدادي · اللغة الإنكليزية</p>' +
         '<div class="latin">MINISTRY PASSAGES · 2014 — 2026</div>' +
       '</header>' +
@@ -1116,7 +1116,7 @@ function renderMaterial() {
         '<div class="about-grid">' +
           '<section class="about-card">' +
             '<h3>' + ICONS.info + ' عن التطبيق</h3>' +
-            '<p>تطبيق يجمع القطع الخارجية الوزارية لمادة اللغة الإنكليزية للسادس الإعدادي، مرتبة بحسب ورودها في الملف الأصلي، مع أسئلة كل قطعة وحلولها وترجمتها.</p>' +
+            '<p>تطبيق يجمع القطعة الخارجية الوزارية لمادة اللغة الإنكليزية للسادس الإعدادي، مرتبة بحسب ورودها في الملف الأصلي، مع أسئلة كل قطعة وحلولها وترجمتها.</p>' +
             '<p>يعمل التطبيق دون إنترنت. عند الخروج من القطعة يُحجب الحل والترجمة، ويبدأ عدّاد جديد لمدة 10 دقائق عند فتحها مجددًا.</p>' +
           '</section>' +
           '<section class="about-card">' +
@@ -1168,7 +1168,7 @@ function renderMaterial() {
         '<button class="welcome-close" id="welcomeClose" aria-label="إغلاق">' + ICONS.close + '</button>' +
         '<div class="welcome-logo"><img src="icon512.png" alt=""></div>' +
         '<p class="eyebrow">WELCOME · أهلاً بك</p>' +
-        '<h2 id="welcomeTitle">القطع الخارجية</h2>' +
+        '<h2 id="welcomeTitle">القطعة الخارجية</h2>' +
         '<p class="lead">78 قطعة وزارية للسادس الإعدادي، مع الاستماع بصوت بريطاني، والحل والترجمة بعد عشر دقائق من فتح القطعة.</p>' +
         '<div class="welcome-steps">' +
           '<div class="welcome-step"><span class="n">1</span><div><strong>اقرأ القطعة بتمعّن</strong><span>النص الإنكليزي كاملًا مع عدد الكلمات.</span></div></div>' +

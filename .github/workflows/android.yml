@@ -25,7 +25,7 @@ jobs:
       - name: Configure Capacitor
         run: |
           cat > capacitor.config.json <<'EOF2'
-          { "appId": "sys.meforsites.outside", "appName": "Outside", "webDir": "www" }
+          { "appId": "sys.meforsites.outside", "appName": "القطعة الخارجية", "webDir": "www" }
           EOF2
       - name: Add + sync Android
         run: npx cap add android && npx cap sync android
