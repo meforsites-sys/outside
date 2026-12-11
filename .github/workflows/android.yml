@@ -29,6 +29,10 @@ jobs:
           EOF2
       - name: Add + sync Android
         run: npx cap add android && npx cap sync android
+      - name: Generate launcher icons (AM logo)
+        run: |
+          pip3 install --quiet pillow
+          python3 tools/make_icons.py
       - name: Build debug APK
         run: |
           cd android
